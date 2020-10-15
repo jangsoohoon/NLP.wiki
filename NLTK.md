@@ -74,5 +74,6 @@ TextBlob("I love pizza").sentiment
 => Sntiment(polarity=0.5, subjectivity=0.6)
 ```
 > polarity score ranges from -1 to 1 with -1 being the most negative sentiment and 1 being most positive sentiment.
+
 > subjectivity score ranges from 0 to 1 with 0 implying that the statement is factual.
 
