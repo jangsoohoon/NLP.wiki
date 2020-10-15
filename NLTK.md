@@ -50,3 +50,29 @@ print(tokens)
 this is far from perfect because some stemmed words are not even english.
 Nevertheless these techniques are quit popular for text preprocessing and vectorization. And you can also create more sophisticated solution by building on these basic functions to create your own lemmatizer and stmmer.
 
+### POS (Part of speech tagging)
+identifies the part of speech (noun, verb, adverb, and so on) So we can deduce its contextual meaning.
+```
+from nltk.tokenize import word_tokenize
+text = "Usain Bolt is the fastest runner in the world"
+tokens = word_tokenize(text)
+[nltk.pos_tag([word]) for word in tokens]
+```
+
+### Textblob
+this is a popular library used for sentiment analysis, part of speech tagging, translation , and so on. it is built on top of other libraries, including NLTK.
+
+### Sentiment analysis
+download textblob and corpora
+pip install -U textblob
+python -m textblob.download_corpora
+
+```
+from textblob import TextBlob
+TextBlob("I love pizza").sentiment
+
+=> Sntiment(polarity=0.5, subjectivity=0.6)
+```
+> polarity score ranges from -1 to 1 with -1 being the most negative sentiment and 1 being most positive sentiment.
+> subjectivity score ranges from 0 to 1 with 0 implying that the statement is factual.
+
