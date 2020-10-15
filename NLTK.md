@@ -77,3 +77,12 @@ TextBlob("I love pizza").sentiment
 
 > subjectivity score ranges from 0 to 1 with 0 implying that the statement is factual.
 
+### Machine translation
+Textblob use google taranslator's API to provide a very simple interface for translating text.
+```
+from textblob import TextBlob
+languages = ['fr', 'zh-CN', 'hi']
+for language in languages :
+   print(TextBlob("Who knew translation could be fun")).translate(to=language)
+```
+
