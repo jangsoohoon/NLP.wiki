@@ -86,3 +86,17 @@ for language in languages :
    print(TextBlob("Who knew translation could be fun")).translate(to=language)
 ```
 
+### Part of speech tagging
+```
+TextBlob("The global economy is expected to grow this year").tags
+=> The => DT, global => JJ
+```
+
+## VADER (Valence Aware Dictionary and sEntiment Reasoner)
+this is recently developed lexicon-based sentiment analysis tool whose accuracy is shown to be much greater than the existing lexicon-based sentiment analyzers.
+[easy-to-read For Vader](http://comp.social.gatech.edu/papers/icwsm14.vader.hutto.pdf)
+> install Vader
+```
+pip install vaderSentiment
+```
+
