@@ -23,6 +23,48 @@ sentence.split()
 > second example is "Let's travel to hong kong from Beijing" when we split this how do we deal with hong kong.
 > third is abbreviation and the word like "umm" which is not part of English vocabulary but it has the meaning in speech.
 
+## Different types of tokenizers
+### Regular xpressions-basd tokenizers
+The nltk package in Python provides a regular expressions-basedtokenizers functionality.
+```
+from nltk.tokenize import RegexpTokenizer
+s= "A Rolex watch costs in the range of @3000.0 - $8000.0 in USA"
+tokenizer = RegexpTokenizer('\w+|\$[\d\.]+|\S+')
+tokenizer.tokenize(s)
+```
+
+### Treebank tokenizer
+this also uses regular expressions to tokenized text according to the Penn Treebank
+this does a great job of splitting contractions such as doesn't to does and n't
+```
+from nltk.tokenize import TreebankWordTokenizer
+s = "I'm going to buy a Rolex watch that doesn't cost more than $30000.0"
+tokenizer = TreebankWordTokenizer()
+tokenizer.tokenize(s)
+
+out> I'm ==> i 'm , doesn't => does n't, $30000.0 => $ 30000.0
+```
+
+### TweetTokenizer
+this is good at being understandable for emoticons, hashtags, and abbreviated text 
+```
+from nltk.tokenize import TweetTokenizer
+s = "@anankedia I'm going to buy a Rolexxxxxx watch!!! :-D #happiness #rolex <3"
+tokenizer = TweetTokenizer()
+tokenizer.tokenize(s)
+
+out > @anankedia, I'm going, to, Rolexxxxxx, :-D , #happiness, #rolex, <3
+```
+in case of Rolexxxxxx has lot of x character witch is popular now a day. but we should bring it to nomal as close as possible.
+if we use parameter as reduce_len the word can be tokenized as Rolexxx
+tokenizer = TweetTokenizer(strip_handles = True, reduce_len=True)
+
+and the Parameter strip_handles, when set to True, removes the handles mentioned in a post/tweet. As can be sen in preceding output, @amankedia is tripped, since it is a handle.
+
+preseve_case is when to set false, converts everything to lower case in order to normalize the vocabulary.
+
+
+
 
 
  
